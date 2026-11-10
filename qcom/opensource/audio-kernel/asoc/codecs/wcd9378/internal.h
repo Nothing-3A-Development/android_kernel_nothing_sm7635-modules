@@ -149,6 +149,11 @@ struct wcd9378_priv {
 	//#ifdef CONFIG_T2M_SND_HAC
 	struct device_node *hac_pa_gpio_p;
 	//#endif
+#ifdef CONFIG_DEBUG_FS
+	struct dentry *debugfs_wcd9378_dent;
+	struct dentry *debugfs_reg_dump;
+	unsigned int read_data;
+#endif
 };
 
 struct wcd9378_micbias_setting {
