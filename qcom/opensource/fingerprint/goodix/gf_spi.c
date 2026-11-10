@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
 /*
  * TEE driver for goodix fingerprint sensor
  * Copyright (C) 2016 Goodix

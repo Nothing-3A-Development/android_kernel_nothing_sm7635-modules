@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /************************************************************************
 * Copyright (c) 2012-2020, Focaltech Systems (R) All Rights Reserved.
 *

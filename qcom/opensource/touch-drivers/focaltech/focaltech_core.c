@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  *
  * FocalTech TouchScreen driver.
@@ -2458,11 +2459,6 @@ int fts_ts_probe_entry(struct fts_ts_data *ts_data)
         FTS_ERROR("read customer information fail");
     }
 #endif
-
-    ret = fts_create_apk_debug_channel(ts_data);
-    if (ret) {
-        FTS_ERROR("create apk debug node fail");
-    }
 
     ret = fts_create_sysfs(ts_data);
     if (ret) {

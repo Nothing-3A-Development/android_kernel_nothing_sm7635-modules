@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
 /* 
  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
  * Copyright 2020 GOODIX 

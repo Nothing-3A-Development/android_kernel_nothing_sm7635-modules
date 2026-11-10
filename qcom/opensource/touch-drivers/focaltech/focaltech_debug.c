@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  *
  * FocalTech TouchScreen driver.
@@ -1110,7 +1111,7 @@ int fts_fwdbg_init(struct fts_ts_data *ts_data)
     mutex_init(&dbg->q.mutexq);
     init_waitqueue_head(&dbg->frame_waitq);
 
-    dbg->proc_fwdbg = proc_create_data("diff_data", 0777, proc_touchpanel, &fts_fwdbg_fops, dbg);
+    dbg->proc_fwdbg = proc_create_data("diff_data", 0660, proc_touchpanel, &fts_fwdbg_fops, dbg);
     if (NULL == dbg->proc_fwdbg) {
         FTS_ERROR("create proc_fwdbg entry failed");
     }

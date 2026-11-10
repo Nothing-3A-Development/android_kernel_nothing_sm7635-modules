@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  * tfa98xx.c   tfa98xx codec module
  *
@@ -1161,26 +1162,26 @@ static void tfa98xx_debug_init(struct tfa98xx *tfa98xx, struct i2c_client *i2c)
 
 #ifdef CONFIG_DEBUG_FS
 	tfa98xx->dbg_dir = debugfs_create_dir((char*)name, NULL);
-	debugfs_create_file("OTC", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("OTC", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_calib_otc_fops);
-	debugfs_create_file("MTPEX", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("MTPEX", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_calib_mtpex_fops);
-	debugfs_create_file("TEMP", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("TEMP", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_calib_temp_fops);
-	debugfs_create_file("calibrate", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("calibrate", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_calib_start_fops);
 	debugfs_create_file("R", S_IRUGO, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_r_fops);
 	debugfs_create_file("version", S_IRUGO, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_version_fops);
-	debugfs_create_file("dsp-state", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("dsp-state", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_dsp_state_fops);
-	debugfs_create_file("fw-state", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("fw-state", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_fw_state_fops);
-	debugfs_create_file("rpc", S_IRUGO | S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("rpc", 0660, tfa98xx->dbg_dir,
 		i2c, &tfa98xx_dbgfs_rpc_fops);
 #ifdef TFA98xx_calibrate
-	debugfs_create_file("impedance_state", S_IRUGO|S_IWUGO, tfa98xx->dbg_dir,
+	debugfs_create_file("impedance_state", 0660, tfa98xx->dbg_dir,
 						i2c, &tfa98xx_dbgfs_calib_fops);
 #endif
 
@@ -1192,7 +1193,7 @@ static void tfa98xx_debug_init(struct tfa98xx *tfa98xx, struct i2c_client *i2c)
 	}
 #else
     tfa98xx->dbg_dir = proc_mkdir(name, NULL);
-    proc_create_data("rpc", S_IRUGO|S_IWUGO, tfa98xx->dbg_dir,
+    proc_create_data("rpc", 0660, tfa98xx->dbg_dir,
         &tfa98xx_dbgfs_rpc_fops, i2c);
 #endif
 }
