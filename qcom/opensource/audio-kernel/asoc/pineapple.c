@@ -121,10 +121,7 @@ static void *def_wcd_mbhc_cal(void);
 static int msm_tx_codec_init(struct snd_soc_pcm_runtime *);
 static int msm_rx_tx_codec_init(struct snd_soc_pcm_runtime*);
 static int msm_int_wsa_init(struct snd_soc_pcm_runtime*);
-#ifdef CONFIG_SND_SOC_AW882XX
-#else
 static int msm_int_wsa881x_init(struct snd_soc_pcm_runtime *);
-#endif
 static int msm_int_wsa884x_init(struct snd_soc_pcm_runtime*);
 static int msm_int_wsa883x_init(struct snd_soc_pcm_runtime*);
 static int msm_int_wsa2_init(struct snd_soc_pcm_runtime *);
@@ -991,11 +988,7 @@ static struct snd_soc_dai_link msm_rx_tx_cdc_dma_be_dai_links[] = {
 		.ignore_suspend = 1,
 		.ops = &msm_common_be_ops,
 		SND_SOC_DAILINK_REG(rx_dma_rx1),
-#ifdef CONFIG_SND_SOC_AW882XX
-		.init = &msm_rx_tx_codec_init,
-#else
 		.init = &msm_int_wsa881x_init,
-#endif
 	},
 	{
 		.name = LPASS_BE_RX_CDC_DMA_RX_2,
@@ -1072,11 +1065,7 @@ static struct snd_soc_dai_link msm_rx_tx_cdc_dma_be_dai_links[] = {
 		.ignore_suspend = 1,
 		.ops = &msm_common_be_ops,
 		SND_SOC_DAILINK_REG(rx_dma_rx1),
-#ifdef CONFIG_SND_SOC_AW882XX
-		.init = &msm_rx_tx_codec_init,
-#else
 		.init = &msm_int_wsa881x_init,
-#endif
 	},
 };
 
@@ -1299,172 +1288,6 @@ static struct snd_soc_dai_link msm_mi2s_dai_links[] = {
 		SND_SOC_DAILINK_REG(sep_mi2s_tx),
 	},
 };
-
-//awinic amp PA2 for hac
-SND_SOC_DAILINK_DEFS(sen_mi2s_rx_hac,
-	DAILINK_COMP_ARRAY(COMP_CPU("snd-soc-dummy-dai")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("aw882xx_smartpa_0", "aw882xx-aif-0"),
-			COMP_CODEC("aw882xx_smartpa_1", "aw882xx-aif-1"),
-			COMP_CODEC("aw882xx_smartpa_2", "aw882xx-aif-2")),
-	DAILINK_COMP_ARRAY(COMP_PLATFORM("snd-soc-dummy")));
-
-SND_SOC_DAILINK_DEFS(sen_mi2s_tx_hac,
-	DAILINK_COMP_ARRAY(COMP_CPU("snd-soc-dummy-dai")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("aw882xx_smartpa_0", "aw882xx-aif-0"),
-			COMP_CODEC("aw882xx_smartpa_1", "aw882xx-aif-1"),
-			COMP_CODEC("aw882xx_smartpa_2", "aw882xx-aif-2")),
-	DAILINK_COMP_ARRAY(COMP_PLATFORM("snd-soc-dummy")));
-
-static struct snd_soc_dai_link msm_mi2s_dai_links_hac[] = {
-	{
-		.name = LPASS_BE_PRI_MI2S_RX,
-		.stream_name = LPASS_BE_PRI_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(pri_mi2s_rx),
-	},
-	{
-		.name = LPASS_BE_PRI_MI2S_TX,
-		.stream_name = LPASS_BE_PRI_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(pri_mi2s_tx),
-	},
-	{
-		.name = LPASS_BE_SEC_MI2S_RX,
-		.stream_name = LPASS_BE_SEC_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(sec_mi2s_rx),
-	},
-	{
-		.name = LPASS_BE_SEC_MI2S_TX,
-		.stream_name = LPASS_BE_SEC_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(sec_mi2s_tx),
-	},
-	{
-		.name = LPASS_BE_TERT_MI2S_RX,
-		.stream_name = LPASS_BE_TERT_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(tert_mi2s_rx),
-	},
-	{
-		.name = LPASS_BE_TERT_MI2S_TX,
-		.stream_name = LPASS_BE_TERT_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(tert_mi2s_tx),
-	},
-	{
-		.name = LPASS_BE_QUAT_MI2S_RX,
-		.stream_name = LPASS_BE_QUAT_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(quat_mi2s_rx),
-	},
-	{
-		.name = LPASS_BE_QUAT_MI2S_TX,
-		.stream_name = LPASS_BE_QUAT_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(quat_mi2s_tx),
-	},
-	{
-		.name = LPASS_BE_QUIN_MI2S_RX,
-		.stream_name = LPASS_BE_QUIN_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(quin_mi2s_rx),
-	},
-	{
-		.name = LPASS_BE_QUIN_MI2S_TX,
-		.stream_name = LPASS_BE_QUIN_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(quin_mi2s_tx),
-	},
-	{
-		.name = LPASS_BE_SEN_MI2S_RX,
-		.stream_name = LPASS_BE_SEN_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(sen_mi2s_rx_hac),
-	},
-	{
-		.name = LPASS_BE_SEN_MI2S_TX,
-		.stream_name = LPASS_BE_SEN_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(sen_mi2s_tx_hac),
-	},
-	{
-		.name = LPASS_BE_SEP_MI2S_RX,
-		.stream_name = LPASS_BE_SEP_MI2S_RX,
-		.playback_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		.ignore_pmdown_time = 1,
-		SND_SOC_DAILINK_REG(sep_mi2s_rx),
-	},
-	{
-		.name = LPASS_BE_SEP_MI2S_TX,
-		.stream_name = LPASS_BE_SEP_MI2S_TX,
-		.capture_only = 1,
-		.trigger = {SND_SOC_DPCM_TRIGGER_POST,
-			SND_SOC_DPCM_TRIGGER_POST},
-		.ops = &msm_common_be_ops,
-		.ignore_suspend = 1,
-		SND_SOC_DAILINK_REG(sep_mi2s_tx),
-	},
-};
-
 
 static struct snd_soc_dai_link msm_tdm_dai_links[] = {
 	{
@@ -1864,8 +1687,6 @@ static struct snd_soc_card *populate_snd_card_dailinks(struct device *dev,
 	int total_links = 0;
 	int rc = 0;
 	u32 val = 0;
-	u32 aw882xx_hac = 0;
-	struct device_node *hac_node;
 	const struct of_device_id *match;
 
 	match = of_match_node(pineapple_asoc_machine_of_match, dev->of_node);
@@ -1942,41 +1763,13 @@ static struct snd_soc_card *populate_snd_card_dailinks(struct device *dev,
 		       sizeof(msm_common_be_dai_links));
 		total_links += ARRAY_SIZE(msm_common_be_dai_links);
 
-		hac_node = of_find_node_by_path("/soc/qcom,qupv3_0_geni_se@ac0000/i2c@a8c000/aw882xx_smartpa@36");
-		if (hac_node && of_device_is_available(hac_node)) {
-		    dev_info(dev, "%s: Found aw882xx_smartpa@36  \n", __func__);
-		    rc = of_property_read_u32(hac_node,"aw882xx_hac", &aw882xx_hac);
-		    if (rc) {
-		        dev_info(dev, "%s: No propery of aw882xx_hac in dtsi \n", __func__);
-		        aw882xx_hac = 0;
-		    }
-		} else {
-		    dev_info(dev, "%s: No DT match aw882xx_smartpa@36 \n", __func__);
-		    aw882xx_hac = 0;
-		}
-		of_node_put(hac_node);
-
 		rc = of_property_read_u32(dev->of_node,
 				"qcom,mi2s-audio-intf", &val);
 		if (!rc && val) {
-			/*memcpy(msm_pineapple_dai_links + total_links,
+			memcpy(msm_pineapple_dai_links + total_links,
 					msm_mi2s_dai_links,
 					sizeof(msm_mi2s_dai_links));
-			total_links += ARRAY_SIZE(msm_mi2s_dai_links);*/
-			dev_info(dev, "%s: aw882xx_hac %d\n", __func__, aw882xx_hac);
-			if(aw882xx_hac == 1){
-			    dev_info(dev, "%s msm_mi2s_dai_links_hac \n", __func__);
-			    memcpy(msm_pineapple_dai_links + total_links,
-					msm_mi2s_dai_links_hac,
-					sizeof(msm_mi2s_dai_links_hac));
-			    total_links += ARRAY_SIZE(msm_mi2s_dai_links_hac);
-			} else {
-			    dev_info(dev, "%s msm_mi2s_dai_links \n", __func__);
-			    memcpy(msm_pineapple_dai_links + total_links,
-					msm_mi2s_dai_links,
-					sizeof(msm_mi2s_dai_links));
-			    total_links += ARRAY_SIZE(msm_mi2s_dai_links);
-			}
+			total_links += ARRAY_SIZE(msm_mi2s_dai_links);
 		}
 
 		rc = of_property_read_u32(dev->of_node,
@@ -2294,8 +2087,7 @@ static int msm_int_wsa884x_init(struct snd_soc_pcm_runtime *rtd)
 
 	return 0;
 }
-#ifdef CONFIG_SND_SOC_AW882XX
-#else
+
 static int msm_int_wsa881x_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct msm_asoc_mach_data *pdata =
@@ -2309,7 +2101,6 @@ static int msm_int_wsa881x_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 
 }
-#endif
 static int msm_int_wsa_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct msm_asoc_mach_data *pdata =
@@ -2896,8 +2687,8 @@ static int msm_asoc_machine_probe(struct platform_device *pdev)
 			goto err;
 		}
 	}
-	ret = msm_populate_dai_link_component_of_node(card);
 
+	ret = msm_populate_dai_link_component_of_node(card);
 	if (ret) {
 		ret = -EPROBE_DEFER;
 		goto err;
@@ -2916,7 +2707,8 @@ static int msm_asoc_machine_probe(struct platform_device *pdev)
 			__func__, ret);
 		goto err;
 	}
-	dev_info(&pdev->dev, "%s: Sound card %s registered\n", __func__, card->name);
+	dev_info(&pdev->dev, "%s: Sound card %s registered\n",
+		 __func__, card->name);
 
 	if (wcd_mbhc_cfg.enable_usbc_analog ||
 		wcd_mbhc_cfg.usbss_hsj_connect_enable)

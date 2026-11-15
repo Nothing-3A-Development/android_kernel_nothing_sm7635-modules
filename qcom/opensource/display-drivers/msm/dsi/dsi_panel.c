@@ -447,7 +447,7 @@ exit:
 	return rc;
 }
 
-#elif
+#else
 
 static int dsi_panel_power_on(struct dsi_panel *panel)
 {

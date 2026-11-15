@@ -283,7 +283,7 @@ int sde_dsc_populate_dsc_config(struct drm_dsc_config *dsc, int scr_ver) {
 	/*FPS-942 Modify horizontal strips appear on screen.[Begin]*/
 	#if defined(CONFIG_ARCH_FPSPRING)
 			dsc->first_line_bpg_offset = 13;
-	#elif
+	#else
 			dsc->first_line_bpg_offset = 12;
 	#endif
 	/*FPS-942 Modify horizontal strips appear on screen.[End]*/
