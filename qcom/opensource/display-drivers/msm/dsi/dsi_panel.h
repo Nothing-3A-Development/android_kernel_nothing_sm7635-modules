@@ -148,6 +148,9 @@ struct dsi_backlight_config {
 	struct drm_msm_dimming_bl_lut *dimming_bl_lut;
 	u32 dimming_min_bl;
 	u32 dimming_status;
+	/* panel backlight remap, pairs of input and output levels */
+	u32 *bl_remap;
+	u32 bl_remap_count;
 	bool user_disable_notification;
 
 	int en_gpio;
@@ -415,6 +418,8 @@ int dsi_panel_unprepare(struct dsi_panel *panel);
 int dsi_panel_post_unprepare(struct dsi_panel *panel);
 
 int dsi_panel_set_backlight(struct dsi_panel *panel, u32 bl_lvl);
+
+u32 dsi_panel_remap_backlight(struct dsi_backlight_config *bl, u32 bl_lvl);
 
 int dsi_panel_update_pps(struct dsi_panel *panel);
 

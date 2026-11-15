@@ -271,6 +271,10 @@ int dsi_display_set_backlight(struct drm_connector *connector,
 		bl_temp = panel->bl_config.dimming_bl_lut->mapped_bl[bl_temp];
 	}
 
+	/* remap before clamping, the AOD levels below are panel levels already */
+	if (!(30 == panel->cur_mode->timing.refresh_rate && panel->update_init_gamma))
+		bl_temp = dsi_panel_remap_backlight(&panel->bl_config, (u32)bl_temp);
+
 	if (bl_temp > panel->bl_config.bl_max_level)
 		bl_temp = panel->bl_config.bl_max_level;
 

@@ -2900,6 +2900,71 @@ error:
 	return rc;
 }
 
+u32 dsi_panel_remap_backlight(struct dsi_backlight_config *bl, u32 bl_lvl)
+{
+	const u32 *t = bl->bl_remap;
+	u32 i, x0, y0, x1, y1;
+
+	if (!bl->bl_remap_count || !bl_lvl)
+		return bl_lvl;
+
+	if (bl_lvl <= t[0])
+		return t[1];
+
+	for (i = 1; i < bl->bl_remap_count; i++) {
+		x0 = t[2 * (i - 1)];
+		y0 = t[2 * (i - 1) + 1];
+		x1 = t[2 * i];
+		y1 = t[2 * i + 1];
+		if (bl_lvl <= x1)
+			return y0 + (bl_lvl - x0) * (y1 - y0) / (x1 - x0);
+	}
+
+	return t[2 * (bl->bl_remap_count - 1) + 1];
+}
+
+static void dsi_panel_parse_bl_remap(struct dsi_panel *panel)
+{
+	struct dsi_parser_utils *utils = &panel->utils;
+	struct dsi_backlight_config *bl = &panel->bl_config;
+	int count, i;
+
+	bl->bl_remap = NULL;
+	bl->bl_remap_count = 0;
+
+	count = utils->count_u32_elems(utils->data, "qcom,mdss-dsi-bl-remap-table");
+	if (count <= 0)
+		return;
+
+	if (count % 2 || count < 4) {
+		DSI_ERR("[%s] invalid bl-remap-table length %d\n", panel->name, count);
+		return;
+	}
+
+	bl->bl_remap = kcalloc(count, sizeof(u32), GFP_KERNEL);
+	if (!bl->bl_remap)
+		return;
+
+	if (utils->read_u32_array(utils->data, "qcom,mdss-dsi-bl-remap-table",
+				  bl->bl_remap, count)) {
+		DSI_ERR("[%s] failed to read bl-remap-table\n", panel->name);
+		goto err;
+	}
+
+	for (i = 2; i < count; i += 2) {
+		if (bl->bl_remap[i] <= bl->bl_remap[i - 2]) {
+			DSI_ERR("[%s] bl-remap-table inputs must increase\n", panel->name);
+			goto err;
+		}
+	}
+
+	bl->bl_remap_count = count / 2;
+	return;
+err:
+	kfree(bl->bl_remap);
+	bl->bl_remap = NULL;
+}
+
 static int dsi_panel_parse_bl_config(struct dsi_panel *panel)
 {
 	int rc = 0;
@@ -2980,6 +3045,8 @@ static int dsi_panel_parse_bl_config(struct dsi_panel *panel)
 
 	panel->bl_config.bl_inverted_dbv = utils->read_bool(utils->data,
 		"qcom,mdss-dsi-bl-inverted-dbv");
+
+	dsi_panel_parse_bl_remap(panel);
 
 	state = utils->get_property(utils->data, "qcom,bl-dsc-cmd-state", NULL);
 	if (!state || !strcmp(state, "dsi_hs_mode"))
